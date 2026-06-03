@@ -6,160 +6,7 @@
   <title>Doctor Dashboard - CareSync</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <style>
-    /* ===== Global Theme Settings ===== */
-    body {
-        background-color: #f0f2f5;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-     
-    /* ===== Navbar ===== */
-    .navbar-brand {
-        font-weight: 700;
-        color: #1a56db !important;
-        font-size: 1.4rem;
-    }
-    .navbar-brand i {
-        font-size: 1.5rem;
-    }
-     
-    /* ===== Page Header ===== */
-    .page-header h2 {
-        font-weight: 700;
-        color: #1a56db;
-        font-size: 1.6rem;
-    }
-    .breadcrumb-item a {
-        color: #6b7280;
-        text-decoration: none;
-    }
-    .breadcrumb-item.active {
-        color: #1a56db;
-    }
-     
-    /* ===== Card Styles ===== */
-    .card {
-        border: none;
-        border-radius: 12px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-    .card-title {
-        font-weight: 700;
-        color: #1e3a5f;
-        font-size: 1.1rem;
-    }
-     
-    /* ===== Form Styles ===== */
-    .form-label {
-        font-weight: 600;
-        color: #374151;
-        font-size: 0.9rem;
-        margin-bottom: 6px;
-    }
-    .form-select, .form-control {
-        border-radius: 8px;
-        border: 1.5px solid #d1d5db;
-        padding: 10px 14px;
-        font-size: 0.95rem;
-        transition: all 0.2s;
-    }
-    .form-select:focus, .form-control:focus {
-        border-color: #1a56db;
-        box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.12);
-    }
-     
-    /* ===== Checkboxes and Dynamic Tables ===== */
-    .checkbox-group {
-        display: flex;
-        gap: 15px;
-        align-items: center;
-        height: 100%;
-    }
-    .form-check-input:checked {
-        background-color: #1a56db;
-        border-color: #1a56db;
-    }
-    .table th {
-        font-weight: 600;
-        color: #4b5563;
-        background-color: #f9fafb;
-    }
-    .table td {
-        vertical-align: middle;
-    }
-     
-    /* ===== Action Buttons ===== */
-    .btn-primary-theme {
-        background: #1a56db;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        padding: 12px;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: all 0.2s;
-        width: 100%;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-    }
-    .btn-primary-theme:hover {
-        background: #1e40af;
-        color: #fff;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
-    }
-    .btn-secondary-theme {
-        border: 1.5px solid #d1d5db;
-        background: #fff;
-        color: #374151;
-        border-radius: 8px;
-        font-weight: 500;
-        transition: all 0.2s;
-        padding: 8px 14px;
-        font-size: 0.9rem;
-    }
-    .btn-secondary-theme:hover {
-        border-color: #1a56db;
-        background: #eff6ff;
-        color: #1a56db;
-    }
-     
-    /* ===== Layout Elements ===== */
-    .receipt-timestamp {
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: #6b7280;
-        background-color: #f3f4f6;
-        padding: 5px 12px;
-        border-radius: 6px;
-        font-family: 'Courier New', Courier, monospace;
-    }
-    .view-label {
-        font-size: 0.85rem;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-    .view-value {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #1f2937;
-    }
-
-    /* Utility Helpers */
-    .hidden-section {
-        display: none;
-    }
-    .profile-display-box {
-        border-left: 4px solid #1a56db;
-    }
-    .action-btn-group {
-        display: flex;
-        gap: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="doctorDashboard.css">
 </head>
 <body>
 
@@ -436,8 +283,6 @@
     }
 
     bindPrescriptionTriggers();
-    
-    // 🎯 Fetch blocked slots on layout configuration finish
     fetchBlockedSlots();
   });
 
@@ -575,12 +420,10 @@
         }
 
         data.forEach(slot => {
-            // Field mapping fallbacks for property variables setup
             const targetDate = slot.date || slot.blockedDate || slot.blocked_date || "N/A";
             let targetTime = slot.timeSlot || slot.time_slot || "N/A";
             const reason = slot.reason || "Clinical Break";
 
-            // Clean time string syntax if it appends extra standard values (e.g. "13:00:00" -> "13:00")
             if (targetTime !== "N/A" && targetTime.split(":").length === 3) {
                 const parts = targetTime.split(":");
                 targetTime = `${parts[0]}:${parts[1]}`;
@@ -602,7 +445,6 @@
             slotsTableBody.appendChild(row);
         });
 
-        // Attach standalone dynamic action click listeners directly to generated entries
         document.querySelectorAll(".inline-unblock-btn").forEach(btn => {
             btn.addEventListener("click", async (e) => {
                 const button = e.currentTarget;
@@ -630,7 +472,6 @@
     const dateInput = document.getElementById("blockDate").value; 
     const timeSlotInput = document.getElementById("blockTimeSlot").value; 
     const reasonInput = document.getElementById("blockReason").value.trim();
-
     const doctorId = currentDoctor.doctorId || currentDoctor.id;
 
     if (!doctorId) {
@@ -660,8 +501,6 @@
 
         triggerAlert(`Successfully blocked slot time ${timeSlotInput} for execution on ${dateInput}.`, "success");
         document.getElementById("blockSlotForm").reset();
-        
-        // 🔄 Refresh the blocked slots display array list dynamically
         fetchBlockedSlots();
 
     } catch (error) {
@@ -683,7 +522,6 @@
     document.getElementById("deleteSlotForm").reset();
   });
 
-  // Core reusable execution architecture wrapper for the DELETE request structure
   async function executeBlockDeletion(dateValue, timeValue) {
     const doctorId = currentDoctor.doctorId || currentDoctor.id;
 
@@ -696,8 +534,6 @@
         date: dateValue,
         timeSlot: timeValue
     };
-
-    console.log("Submitting delete target slot payload execution matrix:", payload);
 
     try {
         const response = await fetch(`http://localhost:8081/api/doctors/${doctorId}/blocked-slots`, {
@@ -713,14 +549,11 @@
         }
 
         triggerAlert(`Successfully removed block allocation for ${timeValue} on ${dateValue}.`, "success");
-        
-        // 🔄 Refresh the live view table configuration matrix
         fetchBlockedSlots();
 
     } catch (error) {
         console.error("Delete Blocked Slot API breakdown:", error);
         triggerAlert("Failed to complete the slot unblocking operation.", "danger");
-        // Fallback layout refresh state fallback invocation if inline operations error out
         fetchBlockedSlots();
     }
   }
@@ -731,16 +564,42 @@
     alertBox.className = `alert alert-${type === 'success' ? 'success' : 'danger'} d-block shadow-sm fw-medium`;
     alertBox.innerText = message;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => { alertBox.className = "alert d-none"; }, 4500);
+    setTimeout(() => { alertBox.className = "alert d-none"; }, 5000);
   }
 
   // =========================================================================
-  // 7. 🚪 SAFE LOGOUT SEQUENCE
+  // 7. 🚪 SAFE BACKEND INTEGRATED LOGOUT SEQUENCE
   // =========================================================================
   document.getElementById("logoutBtn").addEventListener("click", () => {
     alert("Signing out safely...");
-    localStorage.removeItem("loggedInDoctor"); 
-    window.location.href = "login.html"; 
+
+    // Fallback logic in case 'loggedInDoctor' data structure differs from typical user roles
+    const sessionData = localStorage.getItem("loggedInDoctor");
+    let payloadBody = { email: "", role: "DOCTOR" };
+
+    if (sessionData) {
+      const parsedData = JSON.parse(sessionData);
+      payloadBody.email = parsedData.email || "";
+      // Fallback architecture to preserve customized dashboard payload roles if present
+      payloadBody.role = parsedData.role || "DOCTOR"; 
+    }
+
+    fetch("http://localhost:8081/api/auth/logout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payloadBody)
+    })
+    .then(() => {
+      localStorage.clear();
+      window.location.href = "../login.html";
+    })
+    .catch((error) => {
+      console.error("Logout dispatch failure, cleansing local logs anyway:", error);
+      localStorage.clear();
+      window.location.href = "../login.html";
+    });
   });
 </script>
 </body>
